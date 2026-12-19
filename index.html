@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#102c24"><meta name="robots" content="noindex,nofollow">
   <title>Alpha / İçerik Stüdyosu</title>
-  <link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="styles.css">
-  <script src="welcome.js" defer></script><script src="data.js" defer></script><script src="review.js" defer></script><script src="app.js" defer></script>
+  <link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="styles.css?v=2">
+  <script src="welcome.js" defer></script><script src="data.js" defer></script><script src="review.js" defer></script><script src="app.js?v=2" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icon-defs"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h9a6 6 0 0 1 0 12"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol></svg>
@@ -30,10 +30,16 @@
     </main><footer class="studio-footer"><span>ALPHA BURGER & MAKARNA</span><span>İyi içerik, birlikte seçilir.</span><button id="export-button">Demo kararlarını indir ↗</button></footer>
   </section>
 
-  <dialog id="original-dialog" class="original-dialog"><div class="dialog-bar"><div><strong id="original-title"></strong><span id="original-dimensions"></span></div><button id="actual-size-button">%100 / Ekrana sığdır</button><a id="original-download" download>Orijinali indir ↗</a><button class="icon-button" id="original-close" aria-label="Tam boyut görünümünü kapat"><svg><use href="#i-close"/></svg></button></div><div id="original-scroll" class="original-scroll"><img id="original-image" alt=""></div><p class="viewer-hint">Görsel kesilmeden gösterilir. %100 ile gerçek piksel boyutunda kaydırarak inceleyebilirsin.</p></dialog>
+  <dialog id="original-dialog" class="original-dialog" aria-label="Tam ekran içerik inceleme">
+    <div class="dialog-bar"><div><strong id="original-title"></strong><span id="original-dimensions"></span></div><button id="actual-size-button">%100 / Ekrana sığdır</button><a id="original-download" download>Orijinali indir</a><button class="icon-button" id="original-close" aria-label="Tam ekranı kapat"><svg><use href="#i-close"/></svg></button></div>
+    <div id="original-scroll" class="original-scroll" tabindex="0" aria-label="Sağa kaydır onayla, sola kaydır revize iste"><span id="viewer-approve-stamp" class="decision-stamp approve-stamp">ONAYLANDI</span><span id="viewer-reject-stamp" class="decision-stamp reject-stamp">REVİZE</span><img id="original-image" alt="" draggable="false"><div id="viewer-complete" hidden><h2>Bu seçki tamam.</h2><p>İstersen son kararı geri alabilir veya listeye dönebilirsin.</p><button id="viewer-done-close" class="primary">Listeye dön</button></div></div>
+    <div class="viewer-controls"><div id="viewer-note-row" hidden><label for="viewer-note">Revizyon notun</label><textarea id="viewer-note" rows="2" maxlength="1000" placeholder="Bu içerik için not bırak."></textarea></div><div class="viewer-meta"><span id="viewer-position"></span><button id="viewer-note-toggle" type="button">Not ekle</button></div><div class="viewer-actions"><button id="viewer-reject" class="decision-button reject"><svg><use href="#i-close"/></svg><span>Revize iste</span></button><button id="viewer-undo" class="undo-button" aria-label="Tam ekranda son kararı geri al"><svg><use href="#i-undo"/></svg></button><button id="viewer-approve" class="decision-button approve"><svg><use href="#i-check"/></svg><span>Onayla</span></button></div><p class="viewer-hint">Sola kaydır: revizyon iste · Sağa kaydır: onayla</p></div>
+  </dialog>
   <dialog id="decisions-dialog" class="decisions-dialog"><div class="modal-top"><div><p class="eyebrow">SENİN KARARLARIN</p><h2>Seçkine bir bak.</h2></div><button class="icon-button" id="decisions-close" aria-label="Karar listesini kapat"><svg><use href="#i-close"/></svg></button></div><div class="decision-filters" role="group" aria-label="Karar filtresi"><button data-status="all" aria-pressed="true">Tümü</button><button data-status="approved" aria-pressed="false">Onaylanan</button><button data-status="rejected" aria-pressed="false">Revize istenen</button><button data-status="pending" aria-pressed="false">Bekleyen</button></div><div id="decision-list" class="decision-list"></div><div class="modal-bottom"><p>Bu hesapta, bu tarayıcıda saklanan demo seçimleri.</p><button id="reset-button" class="text-button danger">Denemeyi sıfırla</button><button id="export-modal-button" class="primary small">Kararları indir ↗</button></div></dialog>
   <dialog id="help-dialog" class="help-dialog"><button class="icon-button help-close" id="help-close" aria-label="Yardımı kapat"><svg><use href="#i-close"/></svg></button><p class="eyebrow">30 SANİYEDE HAZIRSIN.</p><h2>Bak, kaydır, seç.</h2><ol><li>Görseli büyütüp kesilmeden incele.</li><li>Sağa kaydır: onayla. Sola kaydır: revize iste.</li><li>İstersen not bırak; son kararını geri al.</li></ol><p>İki hesap birbirinden bağımsızdır. Seçimler sadece tarayıcıda tutulur. Dosya taşıma, klasör oluşturma, yayınlama ve arka planda eşitleme yapılmaz.</p><p>Demo giriş ekranı gerçek erişim koruması sağlamaz. Müşteriye açılacak sürümde sunucu üzerinden oturum ve ortak karar kaydı gerekir.</p><button id="help-start" class="primary full-width">Anladım, başlayalım <svg><use href="#i-arrow"/></svg></button></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 </body></html>
+
+
 
 

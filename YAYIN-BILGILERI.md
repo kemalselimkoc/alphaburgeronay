@@ -1,5 +1,7 @@
 # Yayın bilgileri
 
+Son güncelleme: mobil tam ekran ve görüntüleyici içinden onay/kaydırma. Güncel sürüm/commit/deployment ayrıntıları [MOBIL-REVIZYON.md](MOBIL-REVIZYON.md) dosyasında. Aşağıdaki kimlikler ilk yayın kaydıdır.
+
 - Canlı URL: https://alphaburgeronay.kubamaral.chatgpt.site
 - GitHub repo: https://github.com/kemalselimkoc/alphaburgeronay — **PRIVATE**
 - GitHub dalı: `codex/alpha-onay-demo`

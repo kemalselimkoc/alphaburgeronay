@@ -2,13 +2,13 @@
 
 Telefonda ve masaüstünde çalışan, bağımlılıksız statik içerik onay prototipi. Sağa kaydırma onaylar, sola kaydırma revizyon ister. Aynı kararları butonlarla da verebilirsin.
 
-Gizli GitHub reposu: https://github.com/kemalselimkoc/alphaburgeronay — görünürlük **PRIVATE**. Kullanıcı talebi gereği repo public yapılmamalıdır. GitHub Pages veya başka bir herkese açık site bu teslimde etkinleştirilmedi.
+Gizli GitHub reposu: https://github.com/kemalselimkoc/alphaburgeronay — görünürlük **PRIVATE**. Kullanıcı talebi gereği repo public yapılmamalıdır. Müşteri, doğrudan görsellerin şifresiz erişilebilir olduğunu bilerek bu demo için herkese açık site yayınını açıkça onayladı. Repo PRIVATE kalır.
 
 ## Deneme hesapları
 
 | Kullanıcı | Şifre | Çalışma biçimi |
 |---|---|---|
-| alpha | alpha | Yalnızca demo; tarayıcıya kayıt |
+| ömer (müşteri) | ömer | Yalnızca şifre isteyen giriş; tarayıcıya kayıt |
 | demo | demo | Yalnızca demo; ayrı tarayıcı kaydı |
 
 Her iki hesap da simülasyondur. Giriş ekranı arayüz kapısıdır; gerçek kimlik doğrulama veya içerik erişim koruması sağlamaz. Hesaplar kaynak kodunda bulunur; statik görseller doğrudan erişilebilir. Müşteri sürümünde sunucu tarafında oturum ve görsel yetkilendirmesi kurulmalıdır.
@@ -33,7 +33,7 @@ Her iki hesap da simülasyondur. Giriş ekranı arayüz kapısıdır; gerçek ki
 
 Node 18+ gerekir; üçüncü taraf paket kurulumu gerekmez. `npm test` katalog, gerçek dosya boyutları, sürüm ayrımı, karar kuyruğu ve dışa aktarma mantığını doğrular.
 
-Telefon bu bilgisayarın `127.0.0.1` adresine erişemez. Mobil paylaşım için bu private repodan ayrı bir HTTPS yayın adresi gerekir. Private repo, yayımlanan sitenin de private olduğu anlamına gelmez. Bu nedenle site, sunucu tarafında giriş ve tüm görsel yollarının erişim kontrolü sağlanmadan herkese açılmamalıdır. Alpha/alpha ve demo/demo şu an yalnızca arayüz simülasyonudur. Yerel sunucu yalnızca bilgisayarda dinler; güvenlik duvarı veya ağ ayarı değiştirilmez.
+Telefon bu bilgisayarın `127.0.0.1` adresine erişemez. Mobil paylaşım için bu private repodan ayrı bir HTTPS yayın adresi gerekir. Private repo, yayımlanan sitenin de private olduğu anlamına gelmez. Bu demo için kullanıcı herkese açık yayına açıkça izin verdi. Karşılama: Hoş geldiniz, Ömer Bey. Müşteri yalnızca ömer şifresini girer; demo hesabının şifresi demo. İki giriş de arayüz simülasyonudur. Yerel sunucu yalnızca bilgisayarda dinler; güvenlik duvarı veya ağ ayarı değiştirilmez.
 
 ## Dosyalara ne olur?
 
@@ -66,3 +66,4 @@ Bu bağlantı uygulaması ve klasör işlemleri **henüz uygulanmadı**.
 ## Doğrulama
 
 Edge üzerinde telefon genişliğinde gerçek sağ/sol sürükleme, yanlış/doğru giriş, karar notu, geri alma, yenilemede kayıtların korunması, alpha/demo ayrımı, grid parçaları, %100 orijinal PNG boyutu ve boş Video ekranı kontrol edildi. Demo hesabındaki test kararları sıfırlandı. Otomatik mantık testleri geçti.
+

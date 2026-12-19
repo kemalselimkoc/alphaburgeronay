@@ -13,20 +13,20 @@
     user=account;state=load();history=[];drafts={};kind='all';order=items.map(i=>i.id);busy=false;
     try{sessionStorage.setItem('alpha-review:session',user);}catch{}
     $('login-screen').hidden=true;$('studio').hidden=false;$('logout').textContent=user[0].toUpperCase();$('logout').title=`${user} hesabından çık`;
-    $('account-label').textContent=`${user.toUpperCase()} HESABI · DEMO OTURUMU`;
+    $('account-label').textContent=user==='ömer'?'HOŞ GELDİNİZ, ÖMER BEY · DEMO OTURUMU':'DEMO HESABI · DENEME OTURUMU';
     render();window.scrollTo(0,0);
   }
   $('login-form').addEventListener('submit',e=>{
-    e.preventDefault();const name=$('username').value.trim().toLowerCase(),password=$('password').value;
-    if((name==='alpha'&&password==='alpha')||(name==='demo'&&password==='demo')){$('login-error').textContent='';$('password').value='';login(name);}
-    else{$('login-error').textContent='Kullanıcı adı veya şifre doğru değil.';$('password').focus();}
+    e.preventDefault();const password=$('password').value.normalize('NFC'),name=password==='demo'?'demo':'ömer';
+    if(password==='ömer'||password==='demo'){$('login-error').textContent='';$('password').value='';login(name);}
+    else{$('login-error').textContent='Şifre doğru değil.';$('password').focus();}
   });
   document.querySelectorAll('[data-account]').forEach(button=>button.addEventListener('click',()=>{$('username').value=button.dataset.account;$('password').value=button.dataset.account;$('login-error').textContent='';$('login-form').requestSubmit();}));
   $('toggle-password').addEventListener('click',()=>{const showing=$('password').type==='password';$('password').type=showing?'text':'password';$('toggle-password').textContent=showing?'Gizle':'Göster';$('toggle-password').setAttribute('aria-label',showing?'Şifreyi gizle':'Şifreyi göster');});
   $('logout').addEventListener('click',()=>{
     clearTimeout(animationTimer);document.querySelectorAll('dialog[open]').forEach(d=>d.close());busy=false;drag=null;current=null;
     try{sessionStorage.removeItem('alpha-review:session');}catch{}
-    user=null;state={};history=[];$('studio').hidden=true;$('login-screen').hidden=false;$('password').value='';$('username').focus();
+    user=null;state={};history=[];$('studio').hidden=true;$('login-screen').hidden=false;$('password').value='';$('password').focus();
   });
   $('brand-home').addEventListener('click',e=>{e.preventDefault();kind='all';render();});
   function queue(){const sorted=order.map(id=>items.find(i=>i.id===id));return R.filter(sorted,state,kind,'pending');}
@@ -144,5 +144,5 @@
   $('export-button').addEventListener('click',downloadReport);$('export-modal-button').addEventListener('click',downloadReport);
   $('help-button').addEventListener('click',()=>$('help-dialog').showModal());$('help-close').addEventListener('click',()=>$('help-dialog').close());$('help-start').addEventListener('click',()=>$('help-dialog').close());
   document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}}));
-  try{const account=sessionStorage.getItem('alpha-review:session');if(['alpha','demo'].includes(account))login(account);}catch{}
+  try{const account=sessionStorage.getItem('alpha-review:session');if(['ömer','demo'].includes(account))login(account);}catch{}
 })();

@@ -1,0 +1,8 @@
+{
+  "name": "alpha-burger-onay-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alpha Burger mobil içerik onay demosu. Dosya işlemi ve sunucuya kayıt içermez.",
+  "scripts": { "start": "node server.mjs", "test": "node --test tests/*.test.cjs" },
+  "engines": { "node": ">=18" }
+}

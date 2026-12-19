@@ -4,6 +4,9 @@
   const names={all:'Tüm içerikler',post:'Gönderiler',story:'Story’ler',grid:'Üçlü gridler',video:'Videolar'};
   const typeNames={post:'GÖNDERİ · 4:5',story:'STORY · 9:16',grid:'ÜÇLÜ GRID'};
   const statusNames={approved:'✓ Onaylandı',rejected:'↺ Revize istendi',pending:'İnceleme bekliyor'};
+  function updateGreeting(){const greeting=window.AlphaWelcome.greeting();$('welcome-salutation').textContent=greeting.salutation;$('welcome-name').textContent=greeting.name;}
+  updateGreeting();document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateGreeting();});
+  setInterval(updateGreeting,60000);
   let user=null,state={},kind='all',current=null,busy=false,decisionFilter='all',history=[],order=items.map(i=>i.id),drafts={},toastTimer,drag=null,suppressClickUntil=0,animationTimer;
   const storageKey=()=>`alpha-review:alpha-r07:${user}`;
   function message(text){$('toast').textContent=text;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3200);}
@@ -26,7 +29,7 @@
   $('logout').addEventListener('click',()=>{
     clearTimeout(animationTimer);document.querySelectorAll('dialog[open]').forEach(d=>d.close());busy=false;drag=null;current=null;
     try{sessionStorage.removeItem('alpha-review:session');}catch{}
-    user=null;state={};history=[];$('studio').hidden=true;$('login-screen').hidden=false;$('password').value='';$('password').focus();
+    user=null;state={};history=[];$('studio').hidden=true;$('login-screen').hidden=false;$('password').value='';updateGreeting();$('password').focus();
   });
   $('brand-home').addEventListener('click',e=>{e.preventDefault();kind='all';render();});
   function queue(){const sorted=order.map(id=>items.find(i=>i.id===id));return R.filter(sorted,state,kind,'pending');}

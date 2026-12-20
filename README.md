@@ -23,7 +23,7 @@ Node 18+ ile `npm test` istemci, katalog ve dosya boyutlarını doğrular. `npm 
 
 `node prepare-pages.mjs` yalnızca arayüz dosyalarını ve görselleri `_site/` içine paketler. `codex/alpha-onay-demo` dalına gönderilen değişiklikler `.github/workflows/pages.yml` ile test edilip Pages'e yayımlanır. Belgeler, testler ve geliştirme araçları web paketine alınmaz.
 
-Sunucu kaynağı çalışma alanındaki `sites-alphaburgeronay-batched/` projesinde; Worker ve D1 şema sürümleri orada tutulur. Sunucu değişiklikleri mevcut Sites projesine ayrıca yayımlanmalıdır.
+Sunucu kaynağı çalışma alanındaki `sites-alphaburgeronay-worker-batched/` projesinde; Worker ve D1 şema sürümleri orada tutulur. Sunucu değişiklikleri mevcut Sites projesine ayrıca yayımlanmalıdır. Doğrulanmış yayın bilgileri `GITHUB-YAYIN.md` dosyasındadır.
 
 ## Bilgisayar klasörleri
 

@@ -1,3 +1,5 @@
+> Tarihsel v2 mobil kontrol kaydıdır. Güncel sürüm gerçek sunucu onaylarını da destekler; README.md geçerlidir.
+
 # Mobil tam ekran revizyonu
 
 Canlı adres: https://alphaburgeronay.kubamaral.chatgpt.site

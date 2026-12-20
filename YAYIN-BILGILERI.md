@@ -1,3 +1,5 @@
+> Tarihsel v1 yayın kaydıdır. Güncel repo PUBLIC, müşteri adresi GitHub Pages ve gerçek kayıt davranışı README.md içindedir.
+
 # Yayın bilgileri
 
 Son güncelleme: mobil tam ekran ve görüntüleyici içinden onay/kaydırma. Güncel sürüm/commit/deployment ayrıntıları [MOBIL-REVIZYON.md](MOBIL-REVIZYON.md) dosyasında. Aşağıdaki kimlikler ilk yayın kaydıdır.
